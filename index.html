@@ -110,6 +110,14 @@ h1,h2,h4,p,.lead,.goal,.tip,.bridge,.final-line,.info-card,.choice,.check,.revea
   transform:none!important;
 }
 
+
+/* === v4.4 consistency update: Menus/Orders single flow === */
+.slide[data-index="29"] .code-wrap pre{max-height:min(36vh,310px);font-size:12px;line-height:1.35}
+.slide[data-index="53"] .code-wrap pre{max-height:min(42vh,340px);font-size:12px;line-height:1.35}
+.slide[data-index="65"] .code-wrap pre{max-height:min(43vh,360px);font-size:11.5px;line-height:1.32}
+.slide[data-index="65"] .cards.four{margin-top:8px}
+.slide[data-index="66"] .info-card strong{font-size:clamp(17px,1.25vw,20px)}
+
 </style>
 </head>
 <body>
@@ -293,14 +301,24 @@ h1,h2,h4,p,.lead,.goal,.tip,.bridge,.final-line,.info-card,.choice,.check,.revea
 </section><section aria-label="สร้างตารางเมนูสำหรับหาราคา" class="slide" data-index="29" data-section="s4">
 <div class="inner">
 <div class="kicker">Section 4 · Menus Sheet</div>
-<h1></h1><h2>สร้างตารางเมนูสำหรับหาราคา</h2>
-<div class="content"><p class="">ถ้าจะคำนวณราคา ระบบต้องรู้ก่อนว่าแต่ละเมนูราคาเท่าไหร่</p><div class="checklist numbered"><label class="check"><input type="checkbox"/><span>เพิ่ม Sheet ใหม่</span></label><label class="check"><input type="checkbox"/><span>ตั้งชื่อว่า Menus</span></label><label class="check"><input type="checkbox"/><span>สร้างคอลัมน์ Menu Name</span></label><label class="check"><input type="checkbox"/><span>สร้างคอลัมน์ Price</span></label><label class="check"><input type="checkbox"/><span>ใส่เมนู 10 รายการพร้อมราคา</span></label></div><ol class="menu-list"><li>ข้าวกะเพราหมูสับ — 55 บาท</li><li>ข้าวกะเพราไก่ — 50 บาท</li><li>ข้าวหมูกระเทียม — 55 บาท</li><li>ข้าวไก่กระเทียม — 50 บาท</li><li>ข้าวผัดหมู — 55 บาท</li><li>ข้าวผัดไก่ — 50 บาท</li><li>ผัดซีอิ๊วหมู — 60 บาท</li><li>ราดหน้าหมู — 60 บาท</li><li>สุกี้น้ำไก่ — 60 บาท</li><li>ไข่ดาว — 10 บาท</li></ol></div>
+<h1></h1><h2>สร้างตาราง Menus สำหรับหาราคา</h2>
+<div class="content"><p class="">ถ้าจะคำนวณราคาและต่อยอดเป็น Web App ระบบต้องมีตารางเมนูที่เป็นระเบียบตั้งแต่ตอนนี้</p><div class="checklist numbered"><label class="check"><input type="checkbox"/><span>เพิ่ม Sheet ใหม่และตั้งชื่อว่า Menus</span></label><label class="check"><input type="checkbox"/><span>สร้างคอลัมน์ Menu ID ที่ A1</span></label><label class="check"><input type="checkbox"/><span>สร้างคอลัมน์ Menu Name ที่ B1</span></label><label class="check"><input type="checkbox"/><span>สร้างคอลัมน์ Price ที่ C1</span></label><label class="check"><input type="checkbox"/><span>สร้างคอลัมน์ Available ที่ D1 และใส่ TRUE ให้เมนูที่เปิดขาย</span></label></div><div class="code-wrap"><button class="copy-code" type="button">Copy code</button><pre><code>Menu ID | Menu Name           | Price | Available
+M001    | ข้าวกะเพราหมูสับ | 55    | TRUE
+M002    | ข้าวกะเพราไก่     | 50    | TRUE
+M003    | ข้าวหมูกระเทียม   | 55    | TRUE
+M004    | ข้าวไก่กระเทียม   | 50    | TRUE
+M005    | ข้าวผัดหมู         | 55    | TRUE
+M006    | ข้าวผัดไก่         | 50    | TRUE
+M007    | ผัดซีอิ๊วหมู       | 60    | TRUE
+M008    | ราดหน้าหมู         | 60    | TRUE
+M009    | สุกี้น้ำไก่        | 60    | TRUE
+M010    | ไข่ดาว             | 10    | TRUE</code></pre><div class="code-note">สำคัญ: Menu Name อยู่คอลัมน์ B และ Price อยู่คอลัมน์ C เพื่อใช้สูตร VLOOKUP ในสไลด์ถัดไป</div></div></div>
 </div>
 </section><section aria-label="ให้ Sheet หาราคาให้อัตโนมัติ" class="slide" data-index="30" data-section="s4">
 <div class="inner">
 <div class="kicker">Section 4 · <span class="nowrap">Formula</span></div>
 <h1></h1><h2>ให้ Sheet หาราคาให้อัตโนมัติ</h2>
-<div class="content"><p class="">แทนที่จะพิมพ์ราคาทุกครั้ง เราจะให้ Sheet ดูเมนูที่ลูกค้าสั่ง แล้วไปหาราคาจากตาราง Menus</p><div class="code-wrap"><button class="copy-code" type="button">Copy code</button><pre><code>=VLOOKUP(E2,Menus!A:B,2,FALSE)</code></pre><div class="code-note">ตำแหน่ง E2 อาจไม่เหมือนกัน ให้เลือกช่องที่เป็น “เมนูอาหาร” ของ<span class="nowrap">ออเดอร์</span>นั้น</div></div><button class="reveal-btn" type="button">แปลสูตรแบบง่าย</button><div class="reveal-box hidden">ดูเมนูใน<span class="nowrap">ออเดอร์</span> → ไปค้นในตาราง Menus → ดึงราคากลับมา</div></div>
+<div class="content"><p class="">แทนที่จะพิมพ์ราคาทุกครั้ง เราจะให้ Sheet ดูเมนูที่ลูกค้าสั่ง แล้วไปหาราคาจากตาราง Menus</p><div class="code-wrap"><button class="copy-code" type="button">Copy code</button><pre><code>=VLOOKUP(E2,Menus!B:C,2,FALSE)</code></pre><div class="code-note">E2 คือช่องเมนูอาหารของออเดอร์ ส่วน Menus!B:C คือช่วงที่มี Menu Name และ Price</div></div><button class="reveal-btn" type="button">แปลสูตรแบบง่าย</button><div class="reveal-box hidden">ดูชื่อเมนูใน<span class="nowrap">ออเดอร์</span> → ไปค้นในคอลัมน์ Menu Name ของตาราง Menus → ดึง Price กลับมา</div></div>
 </div>
 </section><section aria-label="ราคา × จำนวน = ยอดรวม" class="slide" data-index="31" data-section="s4">
 <div class="inner">
@@ -447,11 +465,26 @@ M002    | ข้าวกะเพราไก่     | 50    | TRUE</code></pre
 <div class="inner">
 <div class="kicker">Section 6 · Read Menus</div>
 <h1></h1><h2>ให้หลังร้านอ่านตาราง Menus</h2>
-<div class="content"><p class="">ตอนนี้เราจะลองให้ <span class="nowrap">Apps Script</span> อ่านข้อมูลจาก Sheet ชื่อ Menus เพื่อให้เห็นว่า <span class="nowrap">Back End</span> คุยกับ <span class="nowrap">Database</span> ได้</p><div class="code-wrap"><button class="copy-code" type="button">Copy code</button><pre><code>function getMenus() {
+<div class="content"><p class="">ตอนนี้เราจะให้ <span class="nowrap">Apps Script</span> อ่านข้อมูลจาก Sheet ชื่อ Menus แล้วแปลงเป็นรายการเมนูที่หน้าเว็บเอาไปใช้ต่อได้</p><div class="code-wrap"><button class="copy-code" type="button">Copy code</button><pre><code>function getMenus() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Menus");
   const values = sheet.getDataRange().getValues();
-  Logger.log(values);
-}</code></pre></div><div class="checklist numbered"><label class="check"><input type="checkbox"/><span>เพิ่ม function getMenus</span></label><label class="check"><input type="checkbox"/><span>กด Save</span></label><label class="check"><input type="checkbox"/><span>Run getMenus</span></label><label class="check"><input type="checkbox"/><span>ดูข้อมูลเมนูใน Execution log</span></label></div></div>
+  values.shift();
+
+  const menus = values
+    .filter(function(row) {
+      return row[3] === true || row[3] === "TRUE";
+    })
+    .map(function(row) {
+      return {
+        id: row[0],
+        name: row[1],
+        price: Number(row[2])
+      };
+    });
+
+  Logger.log(menus);
+  return menus;
+}</code></pre></div><div class="checklist numbered"><label class="check"><input type="checkbox"/><span>เพิ่ม function getMenus</span></label><label class="check"><input type="checkbox"/><span>กด Save</span></label><label class="check"><input type="checkbox"/><span>Run getMenus</span></label><label class="check"><input type="checkbox"/><span>ดูรายการเมนูที่ถูกแปลงแล้วใน Execution log</span></label></div></div>
 </div>
 </section><section aria-label="ให้หลังร้านจดออเดอร์ลงสมุด" class="slide" data-index="54" data-section="s6">
 <div class="inner">
@@ -609,25 +642,26 @@ M002    | ข้าวกะเพราไก่     | 50    | TRUE</code></pre
 <div class="inner">
 <div class="kicker">Section 7 · Code.gs</div>
 <h1></h1><h2>Code.gs Starter Code</h2>
-<div class="content"><p class="">ให้วาง code นี้ในไฟล์ Code.gs</p><div class="code-wrap"><button class="copy-code" type="button">Copy code</button><pre><code>const MENU_ITEMS = [
-  { name: "ข้าวกะเพราหมูสับ", price: 55 },
-  { name: "ข้าวกะเพราไก่", price: 50 },
-  { name: "ข้าวหมูกระเทียม", price: 55 },
-  { name: "ข้าวไก่กระเทียม", price: 50 },
-  { name: "ข้าวผัดหมู", price: 55 },
-  { name: "ข้าวผัดไก่", price: 50 },
-  { name: "ผัดซีอิ๊วหมู", price: 60 },
-  { name: "ราดหน้าหมู", price: 60 },
-  { name: "สุกี้น้ำไก่", price: 60 },
-  { name: "ไข่ดาว", price: 10 }
-];
-
-function doGet() {
+<div class="content"><p class="">ให้นำ code นี้ไปวางในไฟล์ Code.gs เพื่อให้ Web App อ่านเมนูจาก Menus และบันทึกออเดอร์ลง Orders</p><div class="code-wrap"><button class="copy-code" type="button">Copy code</button><pre><code>function doGet() {
   return HtmlService.createHtmlOutputFromFile("index");
 }
 
 function getMenus() {
-  return MENU_ITEMS;
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Menus");
+  const values = sheet.getDataRange().getValues();
+  values.shift();
+
+  return values
+    .filter(function(row) {
+      return row[3] === true || row[3] === "TRUE";
+    })
+    .map(function(row) {
+      return {
+        id: row[0],
+        name: row[1],
+        price: Number(row[2])
+      };
+    });
 }
 
 function createOrderId() {
@@ -639,7 +673,9 @@ function submitOrder(order) {
     .getActiveSpreadsheet()
     .getSheetByName("Orders");
 
-  const selectedMenu = MENU_ITEMS.find(function(item) {
+  const menus = getMenus();
+
+  const selectedMenu = menus.find(function(item) {
     return item.name === order.menu;
   });
 
@@ -664,13 +700,13 @@ function submitOrder(order) {
     orderId: orderId,
     total: total
   };
-}</code></pre><div class="code-note">Sheet ต้องมี tab ชื่อ Orders และคอลัมน์เรียงตามที่เราเตรียมไว้</div></div><div class="cards four"><button class="info-card" type="button"><strong>doGet()</strong><span>เปิดหน้าเว็บ</span></button><button class="info-card" type="button"><strong>getMenus()</strong><span>ส่งเมนูไปให้หน้าเว็บ</span></button><button class="info-card" type="button"><strong>createOrderId()</strong><span>สร้างเลขออเดอร์</span></button><button class="info-card" type="button"><strong>submitOrder()</strong><span>รับออเดอร์ คิดเงิน และบันทึกลง Sheet</span></button></div></div>
+}</code></pre><div class="code-note">Sheet ต้องมี tab ชื่อ Menus และ Orders โดย Orders ต้องมีคอลัมน์เรียงตามที่เตรียมไว้</div></div><div class="cards four"><button class="info-card" type="button"><strong>doGet()</strong><span>เปิดหน้าเว็บ</span></button><button class="info-card" type="button"><strong>getMenus()</strong><span>อ่านเมนูจาก Sheet Menus</span></button><button class="info-card" type="button"><strong>createOrderId()</strong><span>สร้างเลขออเดอร์</span></button><button class="info-card" type="button"><strong>submitOrder()</strong><span>รับออเดอร์ คิดเงิน และบันทึกลง Sheet</span></button></div></div>
 </div>
-</section><section aria-label="ตัวอย่างนี้ตั้งใจให้เรียบง่าย" class="slide" data-index="66" data-section="s7">
+</section><section aria-label="ตัวอย่างนี้อ่านเมนูจาก Sheet จริง" class="slide" data-index="66" data-section="s7">
 <div class="inner">
 <div class="kicker">Section 7 · Simplification</div>
-<h1></h1><h2>ตัวอย่างนี้ตั้งใจให้เรียบง่าย</h2>
-<div class="content"><p class="">Code ที่เราใช้ตอนนี้ไม่ได้ออกแบบมาให้เป็นระบบใหญ่ แต่มันตั้งใจให้เรียบง่ายเพื่อให้เห็นหลักการทำงานของเว็บ</p><div class="cards four"><button class="info-card" type="button"><strong>เมนูถูกเขียนไว้ใน code</strong><span>เพื่อให้ตัวอย่างง่าย</span></button><button class="info-card" type="button"><strong>ยังไม่มี login</strong><span>ยังไม่ใช่ระบบ production</span></button><button class="info-card" type="button"><strong>ยังไม่มี error ละเอียด</strong><span>เน้นเข้าใจ flow ก่อน</span></button><button class="info-card" type="button"><strong>ยังไม่มี payment จริง</strong><span>แค่จำลองการสั่งอาหาร</span></button></div><p class=""><strong>เป้าหมายคือเข้าใจว่าแต่ละส่วนทำงานร่วมกันอย่างไร</strong></p></div>
+<h1></h1><h2>ตัวอย่างนี้อ่านเมนูจาก Sheet จริง</h2>
+<div class="content"><p class="">Code ชุดนี้ยังเป็นตัวอย่างแบบง่าย แต่ตอนนี้เมนูไม่ได้ฝังไว้ใน code แล้ว ระบบอ่านจากตาราง Menus เพื่อให้เห็นว่า Database ทำงานร่วมกับ Web App จริง</p><div class="cards four"><button class="info-card" type="button"><strong>เมนูอ่านจาก Menus</strong><span>เพิ่มเมนูหรือเปลี่ยนราคาได้ที่ Sheet</span></button><button class="info-card" type="button"><strong>Orders เก็บออเดอร์จริง</strong><span>ทุกครั้งที่สั่ง จะเพิ่มแถวใหม่</span></button><button class="info-card" type="button"><strong>ยังไม่มี error ละเอียด</strong><span>เน้นเข้าใจ flow ก่อน</span></button><button class="info-card" type="button"><strong>ยังไม่มี payment จริง</strong><span>แค่จำลองการสั่งอาหาร</span></button></div><p class=""><strong>เป้าหมายคือเห็นข้อมูลไหลจาก Menus → หน้าเว็บ → Code.gs → Orders</strong></p></div>
 </div>
 </section><section aria-label="Deploy ให้หน้าเว็บเปิดใช้งานได้" class="slide" data-index="67" data-section="s7">
 <div class="inner">
@@ -688,7 +724,7 @@ function submitOrder(order) {
 <div class="inner">
 <div class="kicker">Section 7 · Check <span class="nowrap">Database</span></div>
 <h1></h1><h2><span class="nowrap">ออเดอร์</span>เข้า Sheet จริงไหม?</h2>
-<div class="content"><p class="">หลังจากสั่งอาหารจากหน้าเว็บ ให้กลับไปที่ <span class="nowrap">Google Sheet</span> แล้วตรวจดู</p><div class="checklist numbered"><label class="check"><input type="checkbox"/><span>มีแถวใหม่เพิ่มขึ้นไหม?</span></label><label class="check"><input type="checkbox"/><span>Order ID ถูกสร้างไหม?</span></label><label class="check"><input type="checkbox"/><span>ราคาและยอดรวมถูกต้องไหม?</span></label><label class="check"><input type="checkbox"/><span>Status เป็น Pending ไหม?</span></label></div><div class="work-card"><label for="reflect_data_path">ตอนนี้ข้อมูลเดินทางผ่านส่วนไหนบ้าง?</label><textarea data-label="ตอนนี้ข้อมูลเดินทางผ่านส่วนไหนบ้าง?" id="reflect_data_path" placeholder="เช่น หน้าเว็บ → Apps Script → Google Sheet → กลับมาที่หน้าเว็บ"></textarea></div></div>
+<div class="content"><p class="">หลังจากสั่งอาหารจากหน้าเว็บ ให้กลับไปที่ <span class="nowrap">Google Sheet</span> แล้วตรวจดู</p><div class="checklist numbered compact-three"><label class="check"><input type="checkbox"/><span>มีแถวใหม่เพิ่มขึ้นไหม?</span></label><label class="check"><input type="checkbox"/><span>Order ID ถูกสร้างไหม?</span></label><label class="check"><input type="checkbox"/><span>ราคาและยอดรวมถูกต้องไหม?</span></label><label class="check"><input type="checkbox"/><span>Status เป็น Pending ไหม?</span></label><label class="check"><input type="checkbox"/><span>เมนูที่เลือกมาจาก tab Menus ไหม?</span></label></div><div class="work-card"><label for="reflect_data_path">ตอนนี้ข้อมูลเดินทางผ่านส่วนไหนบ้าง?</label><textarea data-label="ตอนนี้ข้อมูลเดินทางผ่านส่วนไหนบ้าง?" id="reflect_data_path" placeholder="เช่น หน้าเว็บ → Apps Script → Google Sheet → กลับมาที่หน้าเว็บ"></textarea></div></div>
 </div>
 </section><section aria-label="ตอนนี้เรามีเว็บเล็ก ๆ ที่ทำงานครบวงจรแล้ว" class="slide" data-index="70" data-section="s7">
 <div class="inner">
